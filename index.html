@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Vida</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>🌱 Projeto de Vida</h2>
+        <nav>
+            <a href="#" onclick="navegar('inicio')">Início</a>
+            <a href="#" onclick="navegar('conversar')">Conversar</a>
+            <a href="#" onclick="navegar('reflexoes')">Reflexões</a>
+            <a href="#" onclick="navegar('metas')">Metas</a>
+            <a href="#" onclick="navegar('diario')">Diário</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- TELA 1: INÍCIO -->
+        <section id="tela-inicio" class="tela ativa">
+            <div class="hero">
+                <p class="tag">SUA JORNADA COMEÇA AGORA</p>
+                <h1>Conheça, questione e construa sua trajetória.</h1>
+                <p class="description">
+                    Um espaço para refletir sobre quem você é, onde está, onde quer chegar e quais caminhos pode construir.
+                </p>
+                <button onclick="navegar('conversar')">
+                    Começar minha jornada →
+                </button>
+            </div>
+
+            <div class="cards">
+                <div class="card" onclick="navegar('conversar')">
+                    <span>💬</span>
+                    <h3>Conversar</h3>
+                    <p>Perguntas guia para ampliar a visão sobre sua vida.</p>
+                </div>
+                <div class="card" onclick="navegar('reflexoes')">
+                    <span>🧠</span>
+                    <h3>Refletir</h3>
+                    <p>Escreva sobre experiências, escolhas e aprendizados.</p>
+                </div>
+                <div class="card" onclick="navegar('metas')">
+                    <span>🎯</span>
+                    <h3>Construir</h3>
+                    <p>Transforme suas reflexões em metas e objetivos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA 2: CONVERSAR (Guiada sem IA) -->
+        <section id="tela-conversar" class="tela">
+            <div class="container-secao">
+                <h2>💬 Auto-reflexão Guiada</h2>
+                <p class="subtitulo">Responda às perguntas abaixo para organizar seus pensamentos:</p>
+                
+                <div class="card-pergunta">
+                    <p class="pergunta">1. Qual foi sua maior conquista recente e o que aprendeu com ela?</p>
+                    <textarea id="resposta-1" placeholder="Sua resposta..."></textarea>
+                </div>
+
+                <div class="card-pergunta">
+                    <p class="pergunta">2. O que hoje está consumindo sua energia que você gostaria de mudar?</p>
+                    <textarea id="resposta-2" placeholder="Sua resposta..."></textarea>
+                </div>
+
+                <button onclick="salvarReflexaoGuiada()">Salvar respostas</button>
+            </div>
+        </section>
+
+        <!-- TELA 3: REFLEXÕES (Registro livre) -->
+        <section id="tela-reflexoes" class="tela">
+            <div class="container-secao">
+                <h2>🧠 Suas Reflexões</h2>
+                <div class="formulario">
+                    <input type="text" id="titulo-reflexao" placeholder="Título do pensamento ou reflexão">
+                    <textarea id="texto-reflexao" placeholder="Escreva detalhadamente o que está em sua mente..."></textarea>
+                    <button onclick="salvarReflexaoLivre()">Registrar Reflexão</button>
+                </div>
+                <div id="lista-reflexoes" class="lista-cards"></div>
+            </div>
+        </section>
+
+        <!-- TELA 4: METAS -->
+        <section id="tela-metas" class="tela">
+            <div class="container-secao">
+                <h2>🎯 Suas Metas</h2>
+                <div class="formulario flex-row">
+                    <input type="text" id="nova-meta" placeholder="Ex: Ler 12 livros este ano">
+                    <button onclick="adicionarMeta()">Adicionar Meta</button>
+                </div>
+                <ul id="lista-metas" class="lista-checklist"></ul>
+            </div>
+        </section>
+
+        <!-- TELA 5: DIÁRIO -->
+        <section id="tela-diario" class="tela">
+            <div class="container-secao">
+                <h2>📔 Diário Pessoal</h2>
+                <div class="formulario">
+                    <textarea id="entrada-diario" placeholder="Como foi o seu dia hoje?"></textarea>
+                    <button onclick="salvarDiario()">Salvar Entrada no Diário</button>
+                </div>
+                <div id="historico-diario" class="lista-cards"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto de Vida © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
