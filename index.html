@@ -11,12 +11,13 @@
     <header>
         <h2>🌱 Projeto de Vida</h2>
         <nav>
-            <a href="#" onclick="navegar('inicio')">Início</a>
-            <a href="#" onclick="navegar('conversar')">Conversar</a>
-            <a href="#" onclick="navegar('reflexoes')">Reflexões</a>
-            <a href="#" onclick="navegar('metas')">Metas</a>
-            <a href="#" onclick="navegar('diario')">Diário</a>
-        </nav>
+    <a href="#" onclick="navegar('inicio')">Início</a>
+    <a href="#" onclick="navegar('conversar')">Conversar</a>
+    <a href="#" onclick="navegar('autoestima')">✨ Autoestima</a>
+    <a href="#" onclick="navegar('reflexoes')">Reflexões</a>
+    <a href="#" onclick="navegar('metas')">Metas</a>
+    <a href="#" onclick="navegar('diario')">Diário</a>
+</nav>
     </header>
 
     <main>
@@ -52,23 +53,114 @@
             </div>
         </section>
 
-        <!-- TELA 2: CONVERSAR (Guiada sem IA) -->
+<!-- TELA 2: CONVERSAR / REFLEXÃO GUIADA COM EXEMPLOS -->
         <section id="tela-conversar" class="tela">
             <div class="container-secao">
-                <h2>💬 Auto-reflexão Guiada</h2>
-                <p class="subtitulo">Responda às perguntas abaixo para organizar seus pensamentos:</p>
-                
-                <div class="card-pergunta">
-                    <p class="pergunta">1. Qual foi sua maior conquista recente e o que aprendeu com ela?</p>
-                    <textarea id="resposta-1" placeholder="Sua resposta..."></textarea>
+                <div class="cabecalho-secao">
+                    <h2>💬 Auto-reflexão Guiada</h2>
+                    <p class="subtitulo">Perguntas com exemplos práticos para ajudar você a começar.</p>
                 </div>
 
-                <div class="card-pergunta">
-                    <p class="pergunta">2. O que hoje está consumindo sua energia que você gostaria de mudar?</p>
-                    <textarea id="resposta-2" placeholder="Sua resposta..."></textarea>
+                <div class="abas-reflexao">
+                    <button class="aba-btn ativa" onclick="mudarAbaReflexao('pilar1', event)">1. Autoconhecimento</button>
+                    <button class="aba-btn" onclick="mudarAbaReflexao('pilar2', event)">2. Presente</button>
+                    <button class="aba-btn" onclick="mudarAbaReflexao('pilar3', event)">3. Futuro</button>
+                    <button class="aba-btn" onclick="mudarAbaReflexao('pilar4', event)">4. Ação</button>
                 </div>
 
-                <button onclick="salvarReflexaoGuiada()">Salvar respostas</button>
+                <!-- PILAR 1 -->
+                <div id="pilar1" class="conteudo-pilar pilar-ativo">
+                    <div class="card-pergunta">
+                        <span class="categoria-tag">Valores & Essência</span>
+                        <p class="pergunta">O que é inegociável para você hoje?</p>
+                        <p class="dica-pergunta">Ex: Respeito à minha saúde mental, tempo com a família, liberdade para aprender.</p>
+                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar1-1', 'Para mim, algo inegociável hoje é [ex: ter momentos de paz sem cobrança], porque sinto que preciso preservar minha energia para...')">💡 Iniciar com exemplo</button>
+                        <textarea id="ref-pilar1-1" placeholder="Escreva seus pensamentos..."></textarea>
+                    </div>
+
+                    <div class="card-pergunta">
+                        <span class="categoria-tag">Forças</span>
+                        <p class="pergunta">Quais talentos ou virtudes suas você mais valoriza?</p>
+                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar1-2', 'Uma das minhas maiores virtudes é [ex: saber ouvir as pessoas / ter determinação quando quero algo]. Vejo isso no meu dia a dia quando...')">💡 Iniciar com exemplo</button>
+                        <textarea id="ref-pilar1-2" placeholder="Escreva aqui..."></textarea>
+                    </div>
+                </div>
+
+                <!-- PILAR 2 -->
+                <div id="pilar2" class="conteudo-pilar">
+                    <div class="card-pergunta">
+                        <span class="categoria-tag">Energia & Foco</span>
+                        <p class="pergunta">O que hoje está consumindo sua energia desnecessariamente?</p>
+                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar2-1', 'Percebo que me sinto sem energia quando [ex: tento agradar todo mundo / me perco nas redes sociais]. Para mudar isso, preciso começar a...')">💡 Iniciar com exemplo</button>
+                        <textarea id="ref-pilar2-1" placeholder="Identifique os drenos de energia..."></textarea>
+                    </div>
+                </div>
+
+                <!-- PILAR 3 -->
+                <div id="pilar3" class="conteudo-pilar">
+                    <div class="card-pergunta">
+                        <span class="categoria-tag">Visão de Futuro</span>
+                        <p class="pergunta">Se tudo desse certo, como seria um dia ideal na sua vida daqui a 3 anos?</p>
+                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar3-1', 'No meu dia ideal daqui a 3 anos, eu acordo sentindo [ex: tranquilidade], meu trabalho é focado em [ex: algo que me dá orgulho] e no tempo livre eu gosto de...')">💡 Iniciar com exemplo</button>
+                        <textarea id="ref-pilar3-1" placeholder="Descreva seu dia ideal..."></textarea>
+                    </div>
+                </div>
+
+                <!-- PILAR 4 -->
+                <div id="pilar4" class="conteudo-pilar">
+                    <div class="card-pergunta">
+                        <span class="categoria-tag">Primeiro Passo</span>
+                        <p class="pergunta">Qual é a menor ação simples que você pode fazer esta semana?</p>
+                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar4-1', 'Esta semana, minha menor ação concreta será [ex: organizar 15 minutos do meu dia para ler / conversar abertamente com alguém]. Vou fazer isso no dia...')">💡 Iniciar com exemplo</button>
+                        <textarea id="ref-pilar4-1" placeholder="Escolha um passo simples..."></textarea>
+                    </div>
+                </div>
+
+                <div class="acoes-reflexao">
+                    <button onclick="salvarReflexaoGuiadaCompleta()">💾 Salvar Mapeamento</button>
+                    <span id="status-salvamento" class="status-msg"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOVA TELA: AUTOESTIMA & ACOLHIMENTO -->
+        <section id="tela-autoestima" class="tela">
+            <div class="container-secao">
+                <h2>✨ Espaço Autoestima & Acolhimento</h2>
+                <p class="subtitulo">Um lugar para reconhecer o seu valor e fortalecer a sua autocompaixão.</p>
+
+                <!-- MÓDULO 1: MEUS PONTOS FORTES -->
+                <div class="card-pergunta">
+                    <h3>🏆 Coleção de Qualidades</h3>
+                    <p class="dica-pergunta">Registre coisas de que você se orgulha sobre quem você é (não apenas do que faz).</p>
+                    <div class="formulario flex-row">
+                        <input type="text" id="nova-qualidade" placeholder="Ex: Sou uma pessoa leal, aprendo rápido, superei momentos difíceis...">
+                        <button onclick="adicionarQualidade()">Adicionar</button>
+                    </div>
+                    <ul id="lista-qualidades" class="lista-tags"></ul>
+                </div>
+
+                <!-- MÓDULO 2: RESIGNIFICANDO PENSAMENTOS -->
+                <div class="card-pergunta">
+                    <h3>🌱 Troca de Lentes (Autocompaixão)</h3>
+                    <p class="dica-pergunta">Mude uma cobrança excessiva por uma fala mais acolhedora, como faria com um amigo.</p>
+                    
+                    <button class="btn-exemplo" onclick="preencherExemploAutoestima()">💡 Ver um exemplo prático</button>
+                    
+                    <div class="formulario">
+                        <input type="text" id="pensamento-duro" placeholder="Pensamento autocrítico (Ex: 'Eu errei e estraguei tudo')">
+                        <textarea id="pensamento-gentil" placeholder="Como um amigo carinhoso me responderia? (Ex: 'Você cometeu um erro humano, aprendeu com ele e está fazendo o seu melhor')"></textarea>
+                        <button onclick="salvarReenquadramento()">Guardar Acolhimento</button>
+                    </div>
+                    <div id="historico-autocompaixao" class="lista-cards"></div>
+                </div>
+            </div>
+        </section>
+                <!-- HISTÓRICO DE MAPEAMENTOS -->
+                <div class="secao-historico-guiado">
+                    <h3>📜 Seus Mapeamentos Salvos</h3>
+                    <div id="historico-reflexoes-guiadas" class="lista-cards"></div>
+                </div>
             </div>
         </section>
 
