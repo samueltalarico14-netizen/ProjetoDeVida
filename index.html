@@ -2,209 +2,346 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto de Vida</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>De Olho no Futuro</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="tema-lilas">
 
-    <header>
-        <h2>🌱 Projeto de Vida</h2>
-        <nav>
-    <a href="#" onclick="navegar('inicio')">Início</a>
-    <a href="#" onclick="navegar('conversar')">Conversar</a>
-    <a href="#" onclick="navegar('autoestima')">✨ Autoestima</a>
-    <a href="#" onclick="navegar('reflexoes')">Reflexões</a>
-    <a href="#" onclick="navegar('metas')">Metas</a>
-    <a href="#" onclick="navegar('diario')">Diário</a>
-</nav>
+    <!-- CABEÇALHO SUPERIOR DESKTOP -->
+    <header class="header-principal">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon-wrapper">
+                    <span class="logo-icon">✨</span>
+                </div>
+                <div class="logo-texto-box">
+                    <span class="logo-texto">De Olho no Futuro</span>
+                    <span class="logo-subtexto">Plataforma Vocacional</span>
+                </div>
+            </div>
+
+            <nav class="nav-principal desktop-only">
+                <a href="#" onclick="navegar('inicio')" id="nav-inicio" class="nav-item ativo">Início</a>
+                <a href="#" onclick="navegar('conversar')" id="nav-conversar" class="nav-item">Conversar</a>
+                <a href="#" onclick="navegar('carreiras')" id="nav-carreiras" class="nav-item">Carreiras</a>
+                <a href="#" onclick="navegar('autoestima')" id="nav-autoestima" class="nav-item">Autoestima</a>
+                <a href="#" onclick="navegar('metas')" id="nav-metas" class="nav-item">Metas</a>
+                <a href="#" onclick="navegar('perfil')" id="nav-perfil" class="nav-item">Perfil</a>
+            </nav>
+
+            <div class="header-direita">
+                <div class="seletor-tema">
+                    <select id="select-tema" onchange="mudarTema(this.value)">
+                        <option value="tema-lilas">🟣 Lilás Soft</option>
+                        <option value="tema-menta">🟢 Menta Fresh</option>
+                        <option value="tema-azul">🔵 Azul Sky</option>
+                        <option value="tema-escuro">🌙 Dark Premium</option>
+                    </select>
+                </div>
+
+                <div class="auth-area" id="auth-area">
+                    <button class="btn-login" onclick="abrirModal('login')">Entrar</button>
+                    <button class="btn-registro" onclick="abrirModal('registro')">Criar conta</button>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main>
-        <!-- TELA 1: INÍCIO -->
-        <section id="tela-inicio" class="tela ativa">
-            <div class="hero">
-                <p class="tag">SUA JORNADA COMEÇA AGORA</p>
-                <h1>Conheça, questione e construa sua trajetória.</h1>
-                <p class="description">
-                    Um espaço para refletir sobre quem você é, onde está, onde quer chegar e quais caminhos pode construir.
-                </p>
-                <button onclick="navegar('conversar')">
-                    Começar minha jornada →
-                </button>
-            </div>
+    <div class="app-layout">
+        
+        <!-- SIDEBAR DESKTOP -->
+        <aside class="sidebar desktop-only">
+            <ul class="sidebar-menu">
+                <li onclick="navegar('inicio')" id="side-inicio" class="ativo">
+                    <span class="icon">🏠</span> 
+                    <span>Início</span>
+                    <span class="active-indicator"></span>
+                </li>
+                <li onclick="navegar('conversar')" id="side-conversar">
+                    <span class="icon">💬</span> 
+                    <span>Conversar (Chat)</span>
+                    <span class="active-indicator"></span>
+                </li>
+                <li onclick="navegar('carreiras')" id="side-carreiras">
+                    <span class="icon">💼</span> 
+                    <span>Guia de Carreiras</span>
+                    <span class="active-indicator"></span>
+                </li>
+                <li onclick="navegar('autoestima')" id="side-autoestima">
+                    <span class="icon">✨</span> 
+                    <span>Autoestima</span>
+                    <span class="active-indicator"></span>
+                </li>
+                <li onclick="navegar('reflexoes')" id="side-reflexoes">
+                    <span class="icon">📝</span> 
+                    <span>Refletir</span>
+                    <span class="active-indicator"></span>
+                </li>
+                <li onclick="navegar('metas')" id="side-metas">
+                    <span class="icon">🎯</span> 
+                    <span>Metas</span>
+                    <span class="active-indicator"></span>
+                </li>
+                <li onclick="navegar('diario')" id="side-diario">
+                    <span class="icon">📖</span> 
+                    <span>Diário</span>
+                    <span class="active-indicator"></span>
+                </li>
+                <li onclick="navegar('perfil')" id="side-perfil">
+                    <span class="icon">👤</span> 
+                    <span>Perfil & Galeria</span>
+                    <span class="active-indicator"></span>
+                </li>
+            </ul>
+        </aside>
 
-            <div class="cards">
-                <div class="card" onclick="navegar('conversar')">
-                    <span>💬</span>
-                    <h3>Conversar</h3>
-                    <p>Perguntas guia para ampliar a visão sobre sua vida.</p>
-                </div>
-                <div class="card" onclick="navegar('reflexoes')">
-                    <span>🧠</span>
-                    <h3>Refletir</h3>
-                    <p>Escreva sobre experiências, escolhas e aprendizados.</p>
-                </div>
-                <div class="card" onclick="navegar('metas')">
-                    <span>🎯</span>
-                    <h3>Construir</h3>
-                    <p>Transforme suas reflexões em metas e objetivos.</p>
-                </div>
-            </div>
-        </section>
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
 
-<!-- TELA 2: CONVERSAR / REFLEXÃO GUIADA COM EXEMPLOS -->
-        <section id="tela-conversar" class="tela">
-            <div class="container-secao">
-                <div class="cabecalho-secao">
-                    <h2>💬 Auto-reflexão Guiada</h2>
-                    <p class="subtitulo">Perguntas com exemplos práticos para ajudar você a começar.</p>
+            <!-- INÍCIO -->
+            <section id="tela-inicio" class="tela ativa">
+                <div class="hero-banner">
+                    <div class="hero-content">
+                        <span class="badge">✨ Sua jornada começa agora</span>
+                        <h1>Conheça, questione e<br><span class="texto-gradiente">construa sua trajetória.</span></h1>
+                        <p>Um espaço para refletir sobre quem você é, onde quer chegar e encontrar a carreira ideal para o seu perfil.</p>
+                        <div class="hero-botoes">
+                            <button class="btn-primary" onclick="navegar('carreiras')">Ver Recomendações →</button>
+                            <button class="btn-secondary" onclick="navegar('conversar')">Abrir Assistente Virtual</button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="abas-reflexao">
-                    <button class="aba-btn ativa" onclick="mudarAbaReflexao('pilar1', event)">1. Autoconhecimento</button>
-                    <button class="aba-btn" onclick="mudarAbaReflexao('pilar2', event)">2. Presente</button>
-                    <button class="aba-btn" onclick="mudarAbaReflexao('pilar3', event)">3. Futuro</button>
-                    <button class="aba-btn" onclick="mudarAbaReflexao('pilar4', event)">4. Ação</button>
+                <div class="recursos-grid">
+                    <div class="card-recurso" onclick="navegar('carreiras')">
+                        <div class="icon-box purple">💼</div>
+                        <h3>Guia de Carreiras</h3>
+                        <p>Descubra profissões compatíveis com seus gostos e o mercado.</p>
+                    </div>
+                    <div class="card-recurso" onclick="navegar('conversar')">
+                        <div class="icon-box blue">💬</div>
+                        <h3>Assistente Vocacional</h3>
+                        <p>Bata um papo com o guia virtual para traçar seu perfil profissional.</p>
+                    </div>
+                    <div class="card-recurso" onclick="navegar('perfil')">
+                        <div class="icon-box green">📸</div>
+                        <h3>Galeria de Conquistas</h3>
+                        <p>Guarde fotos de momentos marcantes da sua evolução.</p>
+                    </div>
+                    <div class="card-recurso" onclick="navegar('metas')">
+                        <div class="icon-box orange">🎯</div>
+                        <h3>Metas & Objetivos</h3>
+                        <p>Organize seus próximos passos profissionais e pessoais.</p>
+                    </div>
                 </div>
+            </section>
 
-                <!-- PILAR 1 -->
-                <div id="pilar1" class="conteudo-pilar pilar-ativo">
+            <!-- CONVERSAR (CHAT INTERATIVO) -->
+            <section id="tela-conversar" class="tela">
+                <div class="card-painel chat-container-painel">
+                    <div class="chat-header">
+                        <div class="chat-avatar">✨</div>
+                        <div>
+                            <h3>Assistente Vocacional</h3>
+                            <span class="chat-status"><span class="status-dot"></span> Online • Responde instantaneamente</span>
+                        </div>
+                        <button class="btn-secondary btn-sm" style="margin-left: auto;" onclick="reiniciarChat()">🔄 Reiniciar</button>
+                    </div>
+
+                    <div id="chat-box" class="chat-box"></div>
+
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Digite sua resposta aqui..." onkeypress="tratarTeclaEnter(event)">
+                        <button class="btn-primary" onclick="enviarMensagemUsuario()">Enviar ➔</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARREIRAS -->
+            <section id="tela-carreiras" class="tela">
+                <div class="card-painel">
+                    <h2>Explorador & Recomendador de Carreiras</h2>
+                    <p class="subtitulo">As profissões com a tag <strong>"✨ Combina com você!"</strong> são sugeridas com base nas qualidades mapeadas pelo Assistente ou cadastradas na aba Autoestima.</p>
+
+                    <div class="banner-recomendacao" id="banner-recomendacao">
+                        <div>
+                            <h4>💡 Quer recomendações mais precisas?</h4>
+                            <p style="font-size: 13px; margin-top: 4px;">Bata um papo com nosso assistente virtual na aba <strong>Conversar</strong> para descobrirmos seu perfil.</p>
+                        </div>
+                        <button class="btn-primary" onclick="navegar('conversar')">Ir para o Chat</button>
+                    </div>
+
+                    <div class="card-pergunta" style="margin-top: 20px;">
+                        <div class="formulario flex-row">
+                            <select id="filtro-perfil" onchange="filtrarCarreiras(this.value)">
+                                <option value="todos">Todas as Profissões</option>
+                                <option value="recomendados">✨ Recomendados para Mim</option>
+                                <option value="tecnologia">💻 Tecnologia & Exatas</option>
+                                <option value="humanas">🎨 Humanas & Comunicação</option>
+                                <option value="saude">🩺 Saúde & Bem-estar</option>
+                                <option value="negocios">📈 Negócios, Vendas & Gestão</option>
+                                <option value="arte">🎭 Arte, Design & Gastronomia</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="grid-carreiras" class="grid-carreiras"></div>
+                </div>
+            </section>
+
+            <!-- AUTOESTIMA -->
+            <section id="tela-autoestima" class="tela">
+                <div class="card-painel">
+                    <h2>Minhas Qualidades & Interesses</h2>
+                    <p class="subtitulo">As palavras-chave que você extraiu do Chat ou adicionou manualmente aparecem aqui. Elas alimentam as recomendações de carreiras (Ex: <em>criatividade, matemática, ajudar pessoas, organização</em>).</p>
+
                     <div class="card-pergunta">
-                        <span class="categoria-tag">Valores & Essência</span>
-                        <p class="pergunta">O que é inegociável para você hoje?</p>
-                        <p class="dica-pergunta">Ex: Respeito à minha saúde mental, tempo com a família, liberdade para aprender.</p>
-                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar1-1', 'Para mim, algo inegociável hoje é [ex: ter momentos de paz sem cobrança], porque sinto que preciso preservar minha energia para...')">💡 Iniciar com exemplo</button>
-                        <textarea id="ref-pilar1-1" placeholder="Escreva seus pensamentos..."></textarea>
-                    </div>
-
-                    <div class="card-pergunta">
-                        <span class="categoria-tag">Forças</span>
-                        <p class="pergunta">Quais talentos ou virtudes suas você mais valoriza?</p>
-                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar1-2', 'Uma das minhas maiores virtudes é [ex: saber ouvir as pessoas / ter determinação quando quero algo]. Vejo isso no meu dia a dia quando...')">💡 Iniciar com exemplo</button>
-                        <textarea id="ref-pilar1-2" placeholder="Escreva aqui..."></textarea>
+                        <h3>Adicionar Qualidade Manualmente</h3>
+                        <div class="formulario flex-row">
+                            <input type="text" id="nova-qualidade" placeholder="Ex: Organizado, Programação, Comunicação...">
+                            <button class="btn-primary" onclick="adicionarQualidade()">Adicionar</button>
+                        </div>
+                        <ul id="lista-qualidades" class="lista-tags" style="margin-top:16px;"></ul>
                     </div>
                 </div>
+            </section>
 
-                <!-- PILAR 2 -->
-                <div id="pilar2" class="conteudo-pilar">
-                    <div class="card-pergunta">
-                        <span class="categoria-tag">Energia & Foco</span>
-                        <p class="pergunta">O que hoje está consumindo sua energia desnecessariamente?</p>
-                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar2-1', 'Percebo que me sinto sem energia quando [ex: tento agradar todo mundo / me perco nas redes sociais]. Para mudar isso, preciso começar a...')">💡 Iniciar com exemplo</button>
-                        <textarea id="ref-pilar2-1" placeholder="Identifique os drenos de energia..."></textarea>
-                    </div>
-                </div>
-
-                <!-- PILAR 3 -->
-                <div id="pilar3" class="conteudo-pilar">
-                    <div class="card-pergunta">
-                        <span class="categoria-tag">Visão de Futuro</span>
-                        <p class="pergunta">Se tudo desse certo, como seria um dia ideal na sua vida daqui a 3 anos?</p>
-                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar3-1', 'No meu dia ideal daqui a 3 anos, eu acordo sentindo [ex: tranquilidade], meu trabalho é focado em [ex: algo que me dá orgulho] e no tempo livre eu gosto de...')">💡 Iniciar com exemplo</button>
-                        <textarea id="ref-pilar3-1" placeholder="Descreva seu dia ideal..."></textarea>
-                    </div>
-                </div>
-
-                <!-- PILAR 4 -->
-                <div id="pilar4" class="conteudo-pilar">
-                    <div class="card-pergunta">
-                        <span class="categoria-tag">Primeiro Passo</span>
-                        <p class="pergunta">Qual é a menor ação simples que você pode fazer esta semana?</p>
-                        <button class="btn-exemplo" onclick="usarExemplo('ref-pilar4-1', 'Esta semana, minha menor ação concreta será [ex: organizar 15 minutos do meu dia para ler / conversar abertamente com alguém]. Vou fazer isso no dia...')">💡 Iniciar com exemplo</button>
-                        <textarea id="ref-pilar4-1" placeholder="Escolha um passo simples..."></textarea>
-                    </div>
-                </div>
-
-                <div class="acoes-reflexao">
-                    <button onclick="salvarReflexaoGuiadaCompleta()">💾 Salvar Mapeamento</button>
-                    <span id="status-salvamento" class="status-msg"></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- NOVA TELA: AUTOESTIMA & ACOLHIMENTO -->
-        <section id="tela-autoestima" class="tela">
-            <div class="container-secao">
-                <h2>✨ Espaço Autoestima & Acolhimento</h2>
-                <p class="subtitulo">Um lugar para reconhecer o seu valor e fortalecer a sua autocompaixão.</p>
-
-                <!-- MÓDULO 1: MEUS PONTOS FORTES -->
-                <div class="card-pergunta">
-                    <h3>🏆 Coleção de Qualidades</h3>
-                    <p class="dica-pergunta">Registre coisas de que você se orgulha sobre quem você é (não apenas do que faz).</p>
-                    <div class="formulario flex-row">
-                        <input type="text" id="nova-qualidade" placeholder="Ex: Sou uma pessoa leal, aprendo rápido, superei momentos difíceis...">
-                        <button onclick="adicionarQualidade()">Adicionar</button>
-                    </div>
-                    <ul id="lista-qualidades" class="lista-tags"></ul>
-                </div>
-
-                <!-- MÓDULO 2: RESIGNIFICANDO PENSAMENTOS -->
-                <div class="card-pergunta">
-                    <h3>🌱 Troca de Lentes (Autocompaixão)</h3>
-                    <p class="dica-pergunta">Mude uma cobrança excessiva por uma fala mais acolhedora, como faria com um amigo.</p>
-                    
-                    <button class="btn-exemplo" onclick="preencherExemploAutoestima()">💡 Ver um exemplo prático</button>
-                    
+            <!-- REFLEXÕES -->
+            <section id="tela-reflexoes" class="tela">
+                <div class="card-painel">
+                    <h2>Reflexões Livres</h2>
                     <div class="formulario">
-                        <input type="text" id="pensamento-duro" placeholder="Pensamento autocrítico (Ex: 'Eu errei e estraguei tudo')">
-                        <textarea id="pensamento-gentil" placeholder="Como um amigo carinhoso me responderia? (Ex: 'Você cometeu um erro humano, aprendeu com ele e está fazendo o seu melhor')"></textarea>
-                        <button onclick="salvarReenquadramento()">Guardar Acolhimento</button>
+                        <input type="text" id="titulo-reflexao" placeholder="Título da reflexão...">
+                        <textarea id="texto-reflexao" placeholder="Escreva livremente aqui..."></textarea>
+                        <button class="btn-primary" onclick="salvarReflexaoLivre()">Salvar Reflexão</button>
                     </div>
-                    <div id="historico-autocompaixao" class="lista-cards"></div>
+                    <div id="lista-reflexoes" class="lista-cards"></div>
                 </div>
-            </div>
-        </section>
-                <!-- HISTÓRICO DE MAPEAMENTOS -->
-                <div class="secao-historico-guiado">
-                    <h3>📜 Seus Mapeamentos Salvos</h3>
-                    <div id="historico-reflexoes-guiadas" class="lista-cards"></div>
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- TELA 3: REFLEXÕES (Registro livre) -->
-        <section id="tela-reflexoes" class="tela">
-            <div class="container-secao">
-                <h2>🧠 Suas Reflexões</h2>
-                <div class="formulario">
-                    <input type="text" id="titulo-reflexao" placeholder="Título do pensamento ou reflexão">
-                    <textarea id="texto-reflexao" placeholder="Escreva detalhadamente o que está em sua mente..."></textarea>
-                    <button onclick="salvarReflexaoLivre()">Registrar Reflexão</button>
+            <!-- METAS -->
+            <section id="tela-metas" class="tela">
+                <div class="card-painel">
+                    <h2>Minhas Metas</h2>
+                    <div class="formulario flex-row">
+                        <input type="text" id="nova-meta" placeholder="Nova meta (Ex: Fazer um curso online de inglês)...">
+                        <button class="btn-primary" onclick="adicionarMeta()">Adicionar</button>
+                    </div>
+                    <ul id="lista-metas" class="lista-checklist" style="margin-top:16px;"></ul>
                 </div>
-                <div id="lista-reflexoes" class="lista-cards"></div>
-            </div>
-        </section>
+            </section>
 
-        <!-- TELA 4: METAS -->
-        <section id="tela-metas" class="tela">
-            <div class="container-secao">
-                <h2>🎯 Suas Metas</h2>
-                <div class="formulario flex-row">
-                    <input type="text" id="nova-meta" placeholder="Ex: Ler 12 livros este ano">
-                    <button onclick="adicionarMeta()">Adicionar Meta</button>
+            <!-- DIÁRIO -->
+            <section id="tela-diario" class="tela">
+                <div class="card-painel">
+                    <h2>Meu Diário</h2>
+                    <div class="formulario">
+                        <textarea id="entrada-diario" placeholder="Como foi seu dia ou semana de estudos?"></textarea>
+                        <button class="btn-primary" onclick="salvarDiario()">Salvar Entrada</button>
+                    </div>
+                    <div id="historico-diario" class="lista-livros" style="margin-top:16px;"></div>
                 </div>
-                <ul id="lista-metas" class="lista-checklist"></ul>
-            </div>
-        </section>
+            </section>
 
-        <!-- TELA 5: DIÁRIO -->
-        <section id="tela-diario" class="tela">
-            <div class="container-secao">
-                <h2>📔 Diário Pessoal</h2>
-                <div class="formulario">
-                    <textarea id="entrada-diario" placeholder="Como foi o seu dia hoje?"></textarea>
-                    <button onclick="salvarDiario()">Salvar Entrada no Diário</button>
+            <!-- PERFIL & GALERIA -->
+            <section id="tela-perfil" class="tela">
+                <div class="card-painel">
+                    <div class="perfil-header">
+                        <div class="avatar-container">
+                            <img id="img-perfil" src="https://via.placeholder.com/80" alt="Foto de Perfil" class="avatar-img">
+                            <label for="upload-foto-perfil" class="btn-trocar-foto">📷</label>
+                            <input type="file" id="upload-foto-perfil" accept="image/*" style="display:none;" onchange="atualizarFotoPerfil(event)">
+                        </div>
+                        <div>
+                            <h2 id="perfil-nome-exibicao">Usuário Visitante</h2>
+                            <p class="subtitulo" id="perfil-email-exibicao">Faça login para sincronizar seus dados.</p>
+                        </div>
+                    </div>
+
+                    <h3>Estatísticas de Evolução</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-valor" id="stat-reflexoes">0</span>
+                            <span class="stat-label">Reflexões</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-valor" id="stat-metas">0</span>
+                            <span class="stat-label">Metas</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-valor" id="stat-qualidades">0</span>
+                            <span class="stat-label">Qualidades</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-valor" id="stat-fotos">0</span>
+                            <span class="stat-label">Conquistas</span>
+                        </div>
+                    </div>
+
+                    <hr class="divisor">
+
+                    <div class="secao-conquistas">
+                        <div class="header-conquistas">
+                            <h3>🏆 Mural de Conquistas & Lembranças</h3>
+                            <label for="upload-lembranca" class="btn-primary" style="cursor:pointer; font-size: 13px;">+ Foto</label>
+                            <input type="file" id="upload-lembranca" accept="image/*" style="display:none;" onchange="adicionarFotoConquista(event)">
+                        </div>
+                        <p class="subtitulo">Guarde fotos de diplomas, projetos aprovados, eventos e conquistas.</p>
+                        <div id="galeria-conquistas" class="galeria-grid"></div>
+                    </div>
                 </div>
-                <div id="historico-diario" class="lista-cards"></div>
-            </div>
-        </section>
-    </main>
+            </section>
 
-    <footer>
-        <p>Projeto de Vida © 2026</p>
-    </footer>
+        </main>
+    </div>
+
+    <!-- MENU INFERIOR MOBILE -->
+    <nav class="mobile-nav mobile-only">
+        <a href="#" onclick="navegar('inicio')" id="mob-inicio" class="ativo">
+            <span class="mob-icon">🏠</span>
+            <span class="mob-label">Início</span>
+        </a>
+        <a href="#" onclick="navegar('carreiras')" id="mob-carreiras">
+            <span class="mob-icon">💼</span>
+            <span class="mob-label">Carreiras</span>
+        </a>
+        <a href="#" onclick="navegar('conversar')" id="mob-conversar">
+            <span class="mob-icon">💬</span>
+            <span class="mob-label">Chat</span>
+        </a>
+        <a href="#" onclick="navegar('autoestima')" id="mob-autoestima">
+            <span class="mob-icon">✨</span>
+            <span class="mob-label">Gostos</span>
+        </a>
+        <a href="#" onclick="navegar('perfil')" id="mob-perfil">
+            <span class="mob-icon">👤</span>
+            <span class="mob-label">Perfil</span>
+        </a>
+    </nav>
+
+    <!-- MODAL AUTENTICAÇÃO -->
+    <div class="modal-overlay" id="modal-auth">
+        <div class="modal-card">
+            <button class="modal-close" onclick="fecharModal()">✕</button>
+            <div id="form-login">
+                <h2>Bem-vindo de volta!</h2>
+                <input type="text" id="login-usuario" placeholder="Nome ou Usuário">
+                <input type="password" id="login-senha" placeholder="Sua senha">
+                <button class="btn-primary btn-block" onclick="efetuarLogin()">Entrar</button>
+                <p class="troca-form">Não tem conta? <a href="#" onclick="alternarFormAuth('registro')">Criar conta</a></p>
+            </div>
+            <div id="form-registro" style="display: none;">
+                <h2>Criar nova conta</h2>
+                <input type="text" id="reg-nome" placeholder="Nome completo">
+                <input type="email" id="reg-email" placeholder="E-mail">
+                <input type="password" id="reg-senha" placeholder="Senha">
+                <button class="btn-primary btn-block" onclick="efetuarRegistro()">Criar Conta</button>
+                <p class="troca-form">Já tem conta? <a href="#" onclick="alternarFormAuth('login')">Entrar</a></p>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
